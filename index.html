@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أشهر الأماكن السياحية في مصر</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Reset and Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #0284c7;
+            --primary-hover: #0369a1;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --bg-light: #f8fafc;
+            --text-light: #334155;
+            --bg-dark: #0f172a;
+            --card-dark: #1e293b;
+            --text-dark: #f1f5f9;
+        }
+
+        body {
+            background: var(--bg-light);
+            color: var(--text-light);
+            transition: background 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        body.dark {
+            background: var(--bg-dark);
+            color: var(--text-dark);
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+        }
+
+        body.dark nav {
+            background: rgba(15, 23, 42, 0.85);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        nav div {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li {
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            position: relative;
+            padding: 5px 0;
+            color: var(--text-light);
+            transition: color 0.3s ease;
+        }
+
+        body.dark nav ul li {
+            color: var(--text-dark);
+        }
+
+        nav ul li::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            right: 0;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        nav ul li:hover::after {
+            width: 100%;
+        }
+
+        nav ul li:hover {
+            color: var(--primary);
+        }
+
+        body.dark nav ul li:hover {
+            color: var(--accent);
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.2)), url('https://upload.wikimedia.org/wikipedia/commons/a/af/All_Gizah_Pyramids.jpg') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.5);
+            animation: fadeDown 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            opacity: 0;
+            transform: translateY(-50px);
+        }
+
+        .hero button {
+            margin-top: 20px;
+            padding: 15px 40px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(45deg, var(--accent), #fbbf24);
+            color: #1e293b;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(245, 158, 11, 0.4);
+            opacity: 0;
+            animation: fadeUp 1s ease 0.5s forwards;
+        }
+
+        .hero button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 25px rgba(245, 158, 11, 0.6);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--primary);
+        }
+
+        body.dark h2 {
+            color: var(--accent);
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            background: var(--accent);
+            bottom: -15px;
+            right: 20%;
+            border-radius: 2px;
+        }
+
+        #about p {
+            font-size: 1.3rem;
+            line-height: 2;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* CARDS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            padding-top: 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        body.dark .card {
+            background: var(--card-dark);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        body.dark .card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.1);
+        }
+
+        .card .content {
+            padding: 25px;
+            position: relative;
+            z-index: 1;
+            background: inherit;
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        body.dark .card h3 {
+            color: var(--text-dark);
+        }
+
+        .card p {
+            font-size: 1rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        body.dark .card p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* TOGGLE */
+        .toggle {
+            cursor: pointer;
+            background: var(--bg-light);
+            color: var(--text-light);
+            padding: 10px 15px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.dark .toggle {
+            background: var(--bg-dark);
+            color: var(--accent);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8);
+        }
+
+        .toggle:hover {
+            transform: rotate(-15deg) scale(1.1);
+        }
+
+        /* ANIMATION */
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            section {
+                padding: 60px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div>🌍 سياحة مصر</div>
+
+        <ul>
+            <li onclick="scrollToSec('home')">الرئيسية</li>
+            <li onclick="scrollToSec('about')">مقدمة</li>
+            <li onclick="scrollToSec('places')">الأماكن</li>
+        </ul>
+
+        <button class="toggle" onclick="toggleDark()">🌙</button>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero" id="home">
+        <h1>أشهر الأماكن السياحية في مصر</h1>
+        <button onclick="scrollToSec('places')">ابدأ الآن</button>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <h2>مقدمة</h2>
+        <p style="text-align: justify; text-justify: inter-word;">
+            تُعدّ مصر واحدة من أهم الوجهات السياحية في العالم، حيث تمتلك تاريخًا عريقًا يمتد لآلاف السنين، وحضارة فريدة تركت بصماتها في مختلف أنحاء البلاد. وتتميّز مصر بتنوع معالمها السياحية ما بين الآثار الفرعونية القديمة، والمعابد الضخمة، والمتاحف العالمية، بالإضافة إلى طبيعتها الخلابة ونهر النيل الذي يضفي سحرًا خاصًا على مدنها التاريخية.
+            <br><br>
+            ومن أبرز هذه المعالم تأتي أهرامات الجيزة التي تُعد رمزًا خالدًا للحضارة المصرية القديمة، حيث تجسّد عبقرية البناء ودقته، وما زالت حتى اليوم تُبهر العلماء والزوار من جميع أنحاء العالم. كما يُعد معبد الكرنك من أعظم المجمعات الدينية في التاريخ، إذ يعكس عظمة العمارة الفرعونية بما يحتويه من أعمدة ضخمة ونقوش تحكي قصص الملوك والآلهة.
+            <br><br>
+            وفي قلب مدينة الأقصر، يقف معبد الأقصر شامخًا كأحد أهم المعابد التاريخية، حيث كان مركزًا للاحتفالات الدينية والمواكب الملكية، ويتميّز بجماله المعماري وإضاءته الساحرة ليلًا. أما في جنوب مصر، فيُعتبر معبد أبو سمبل من أعظم إنجازات الملك رمسيس الثاني، حيث تم نحته في الجبال بطريقة مذهلة، ويشتهر بظاهرة تعامد الشمس التي تجذب الزوار مرتين سنويًا.
+            <br><br>
+            ولا يمكن الحديث عن السياحة في مصر دون ذكر المتحف المصري الكبير، الذي يُعد من أحدث وأضخم المتاحف في العالم، حيث يضم آلاف القطع الأثرية التي تروي تاريخ الحضارة المصرية القديمة، ويقدّم تجربة فريدة للزائر تجمع بين الماضي العريق والتكنولوجيا الحديثة.
+            <br><br>
+            إن السياحة في مصر ليست مجرد زيارة أماكن، بل هي رحلة عبر الزمن لاكتشاف حضارة عظيمة تركت إرثًا خالدًا لا يزال يدهش العالم حتى يومنا هذا، مما يجعلها مقصدًا سياحيًا لا مثيل له لكل من يبحث عن التاريخ والجمال في آنٍ واحد.
+        </p>
+    </section>
+
+    <!-- PLACES -->
+    <section id="places">
+        <h2>أشهر الأماكن السياحية</h2>
+
+        <div class="cards">
+
+            <!-- PYRAMIDS -->
+            <div class="card">
+                <img src="pyramids-of-giza_408476.jpg" alt="أهرامات الجيزة">
+                <div class="content">
+                    <h3>أهرامات الجيزة</h3>
+                    <p>
+                        تُعد أهرامات الجيزة من أعظم عجائب العالم القديم، حيث تجسّد عظمة الحضارة المصرية القديمة ودقة
+                        بنائها التي ما زالت تُبهر العالم حتى اليوم. وتتميّز هذه الأهرامات بضخامتها وتصميمها الهندسي
+                        الفريد الذي حيّر العلماء لقرون طويلة، كما تُعتبر رمزًا خالدًا للتاريخ المصري ومقصدًا سياحيًا
+                        يجذب ملايين الزوّار من مختلف أنحاء العالم.
+                    </p>
+                </div>
+            </div>
+
+            <!-- KARNAK -->
+            <div class="card">
+                <img src="caption.jpg" alt="معبد الكرنك">
+                <div class="content">
+                    <h3>معبد الكرنك</h3>
+                    <p>
+                        يُعد معبد الكرنك من أكبر المعابد الأثرية في العالم، حيث يعكس عظمة العمارة المصرية القديمة
+                        وتفاصيلها الدقيقة التي تحكي تاريخًا طويلًا من الحضارة والإبداع. ويتميّز المعبد بأعمدته الضخمة
+                        ونقوشه الرائعة التي تروي قصص الملوك والآلهة.
+                    </p>
+                </div>
+            </div>
+
+            <!-- LUXOR -->
+            <div class="card">
+                <img src="77_1669562218_5.jpg" alt="معبد الأقصر">
+                <div class="content">
+                    <h3>معبد الأقصر</h3>
+                    <p>
+                        يُعد معبد الأقصر من أبرز المعابد المصرية القديمة، حيث بُني في قلب مدينة الأقصر ليكون شاهدًا على
+                        عظمة الحضارة الفرعونية وتطور فنون العمارة.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ABU SIMBEL -->
+            <div class="card">
+                <img src="تعرف-أكثر-على-معبد-أبو-سمبل.jpg" alt="أبو سمبل">
+                <div class="content">
+                    <h3>أبو سمبل</h3>
+                    <p>
+                        يُعد معبد أبو سمبل من أعظم المعالم الأثرية في مصر، حيث شيّده الملك رمسيس الثاني ليُجسد قوته
+                        وعظمته، ويتميّز بتماثيله الضخمة المنحوتة في الصخر.
+                    </p>
+                </div>
+            </div>
+
+            <!-- MUSEUM -->
+            <div class="card">
+                <img src="2802593-0.jpg" alt="المتحف المصري">
+                <div class="content">
+                    <h3>المتحف المصري</h3>
+                    <p>
+                        يضم المتحف المصري أكبر مجموعة آثار فرعونية في العالم، ويُعد من أهم الوجهات السياحية التي تعكس
+                        تاريخ مصر العريق.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+
+        // scroll
+        function scrollToSec(id) {
+            document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+        }
+
+        // dark mode
+        function toggleDark() {
+            document.body.classList.toggle("dark");
+        }
+
+        // animation on scroll
+        const cards = document.querySelectorAll(".card");
+
+        function checkCards() {
+            cards.forEach(card => {
+                const top = card.getBoundingClientRect().top;
+                if (top < window.innerHeight - 100) {
+                    card.classList.add("show");
+                }
+            });
+        }
+        window.addEventListener("scroll", checkCards);
+        // Run initially once in case some cards are already in view
+        checkCards();
+
+    </script>
+
+</body>
+
+</html>
